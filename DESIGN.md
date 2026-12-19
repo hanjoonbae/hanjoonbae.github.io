@@ -54,7 +54,7 @@ tokens:
 
 ## 1. Visual Theme & Atmosphere
 
-This blog is **minimalism with a personality** — not minimalism as self-denial. The reading surface stays quiet and content-first (centered single column on white `#ffffff`, ~672px wide, slate text, no boxes competing with the prose), but a single chromatic idea — an **animated rainbow gradient** — recurs as the blog's signature and is allowed to be playful where it won't disturb reading: the top bar, the site description, category cards on hover, the intro card, and a set of hidden easter eggs. The rule is not "no color, ever" but "**one accent idea, the rainbow, used deliberately — and never inside body prose.**"
+This blog is **minimalism with a personality** — not minimalism as self-denial. The reading surface stays quiet and content-first (centered single column on white `#ffffff`, ~672px wide, slate text, no boxes competing with the prose), but a single chromatic idea — an **animated rainbow gradient** — recurs as the blog's signature and is allowed to be playful where it won't disturb reading: the top bar, the site description, the intro card, and a set of hidden easter eggs. The rule is not "no color, ever" but "**one accent idea, the rainbow, used deliberately — and never inside body prose.**"
 
 The palette is restrained where it counts. A slate-gray scale carries the entire reading hierarchy: body and headings in near-black slate (`#0f172a`), section titles and links a step lighter (`#1e293b`), paragraph body and navigation lighter still (`#475569`), metadata in a neutral gray (`#6b7280`). There is no _solid_ brand color on the reading surface; chromatic energy enters only through the rainbow gradient (always the same six-stop spectrum) and a pale-yellow text-selection highlight (`#fef4ad`). The rainbow is the personality; the slate scale is the discipline.
 
@@ -66,7 +66,7 @@ The blog also carries a quiet **terminal/maker motif**: the site title is set in
 
 - Centered single column, ~672px reading measure on a pure white canvas — prose stays minimal
 - Slate-gray scale carries the full reading hierarchy — no _solid_ brand color in body prose
-- One signature idea: an **animated rainbow gradient** (six-stop spectrum, slow `rainbow-shift`) — top bar, site description, category-card hover, intro card, easter eggs
+- One signature idea: an **animated rainbow gradient** (six-stop spectrum, slow `rainbow-shift`) — top bar, site description, intro card, easter eggs
 - Display titles (homepage 26px, page 28px) may go bolder/larger — they frame, not read
 - System font stack for sans; JetBrains Mono for code, the site title, and the terminal motif
 - Weight-and-color-driven hierarchy in prose — h1–h3 share a 16px size, differentiated by weight
@@ -102,7 +102,6 @@ It is animated by a shared `rainbow-shift` keyframe (background-position sweep),
 
 - **Top bar**: a 3px-tall gradient bar fixed at the top of every non-post page, softened with `blur(0.5px)` for a gentle glow. Slowly drifting (`4s linear infinite`).
 - **Site description** (nav): the tagline rendered as gradient-clipped text.
-- **Category cards** (homepage): a gradient border + gradient label that fade/animate **in on hover** (paused until hover), reverting on leave.
 - **Intro card** (homepage): a gradient fill revealed on hover (the white `::before` mask fades), text flipping to white.
 - **Easter eggs**: rainbow heading text on the "rainbow" hotword; full confetti + flash + hue-rotate on the Konami code.
 
@@ -242,7 +241,7 @@ _Tokens from the stefan.md spec. The blog's relevant surfaces are post lists, li
 - Let the **display titles** (site title 22px mono, post title 26px, page title 28px) go bolder — they frame, not read
 - Use the system font stack for sans; JetBrains Mono for code, the site title, and the terminal motif
 - Underline links by default and remove the underline on hover
-- Use the **animated rainbow** as the signature — top bar, site description, category-card / intro-card hover, easter eggs — always the same six stops in the same order
+- Use the **animated rainbow** as the signature — top bar, site description, intro-card hover, easter eggs — always the same six stops in the same order
 - Reach for tasteful, contained delight (the easter eggs, BGM toggle, hero grayscale→color hover) — it's on-brand _because_ it's hidden or opt-in
 - Treat the code block as the one elevated "terminal window" (dark fill, traffic-light dots, soft shadow)
 - Use the pale-yellow selection highlight (`#fef4ad` / `#160404`)
@@ -354,7 +353,7 @@ _Personas below are fictional reader archetypes informed by the blog's actual su
 
 | State                                           | Treatment                                                                                                                      |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Empty (index, no posts in a category)** | White canvas. One Gray 500 (`#6b7280`) line at 16px: "아직 글이 없습니다." No illustration, no emoji.                        |
+| **Empty (index, no posts)**               | White canvas. One Gray 500 (`#6b7280`) line at 16px: "아직 글이 없습니다." No illustration, no emoji.                        |
 | **Empty (search, no results)**            | One Gray 500 line: "검색 결과가 없습니다." Suggestions only if genuinely useful.                                               |
 | **Loading (page / route transition)**     | White background with faint slate skeleton blocks at final dimensions. No colored shimmer — stays in the slate/white palette. |
 | **Error (page not found)**                | A single paragraph in Slate 600, specific and without apology: which page is missing and where to go instead. No 🚫 or ⚠.     |
@@ -390,7 +389,7 @@ Motion has **two registers**. In and around _reading_, it is whisper-quiet (hove
 
 1. **Link hover.** The default underline fades out on hover over `motion-fast`. The inverse of the usual link affordance — quiet and deliberate.
 2. **Post-row hover.** Background tints to slate-50/25 and a dashed Slate 300 border appears over `motion-fast`. No translate, no shadow.
-3. **Rainbow drift (ambient).** The six-stop gradient sweeps its background-position on a slow `rainbow-shift` loop (`~2.5s–4s linear infinite`) wherever the signature appears — top bar, site description, category-card / intro-card hover.
+3. **Rainbow drift (ambient).** The six-stop gradient sweeps its background-position on a slow `rainbow-shift` loop (`~2.5s–4s linear infinite`) wherever the signature appears — top bar, site description, intro-card hover.
 4. **Hero reveal.** The masthead photo sits in grayscale and warms to full color over `0.7s ease` on hover — a small, calm payoff.
 5. **Delight (opt-in).** The "rainbow" hotword tints headings; the Konami code runs a one-shot party (confetti fall, gradient flash, gentle main wobble, hue-rotate) for ~5.5s, then fully reverts. Hidden by default — it never fires on normal use.
 6. **Reduce motion.** Under `prefers-reduced-motion: reduce`, all `motion-*` tokens collapse to `motion-instant`, the rainbow drift and easter-egg animations are suppressed (the party falls back to a brief static rainbow), and the BGM bars hold a static height. The blog stays fully functional and calm.

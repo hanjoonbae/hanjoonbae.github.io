@@ -2,7 +2,6 @@
 title: AWS SAA 덤프 문제를 풀며 정리한 오답 패턴
 description: AWS SAA 문제 풀이에서 반복해서 헷갈린 서비스 선택 기준과 오답 포인트를 네트워크, 스토리지, 보안, 운영 영역으로 정리
 pubDate: 2026-02-24
-category: study
 tags:
   - aws
   - certification

@@ -2,7 +2,6 @@
 title: AWS SAA 시험 준비 기록
 description: AWS Solutions Architect Associate를 준비하며 개념 학습, 강의 필기, 문제 풀이를 어떻게 나눠 정리했는지 기록
 pubDate: 2026-02-24
-category: study
 tags:
   - aws
   - certification

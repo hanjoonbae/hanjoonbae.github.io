@@ -2,7 +2,6 @@
 title: Polars lazy frame
 description: Polars lazy frame 으로 OOM 해결하기
 pubDate: 2026-06-26
-category: study
 tags:
   - polars
   - lazy-evaluation

@@ -33,7 +33,7 @@
       {
         "id": "b797176825fb5963",
         "type": "tabs",
-        "dimension": 42.89667896678967,
+        "dimension": 42.896678966789665,
         "children": [
           {
             "id": "933179edc01ebd6b",
@@ -42,7 +42,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -57,13 +59,30 @@
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
             }
+          },
+          {
+            "id": "73d40c82427bb777",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
           }
         ]
       },
       {
         "id": "d2d866c43b2fac74",
         "type": "tabs",
-        "dimension": 57.10332103321033,
+        "dimension": 57.103321033210335,
         "children": [
           {
             "id": "11a307afd376d36c",
@@ -77,7 +96,7 @@
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of aws-saa-dump"
+              "title": "Outline"
             }
           }
         ]
@@ -134,7 +153,7 @@
                 }
               },
               "icon": "terminal",
-              "title": "Terminal: blog"
+              "title": "Terminal: hanjoonbae@Hanjoonbae-jobis:~/hanjoon/blog/src/content/blog"
             }
           },
           {
@@ -219,15 +238,15 @@
   },
   "active": "bb87945a01dd8fb9",
   "lastOpenFiles": [
-    "aws-saa-udemy.md",
-    "aws-saa-dump.md",
-    "aws-saa.md",
-    "databricks-dea.md",
-    "spacex.md",
     "quartz-obsidian-blog.md",
-    "astro-personal-tech-blog.md",
+    "polars-lazy-evaluation-oom.md",
     "machine-learning-for-molecular-and-materials-science.md",
     "cors.md",
-    "polars-lazy-evaluation-oom.md"
+    "aws-saa.md",
+    "astro-personal-tech-blog.md",
+    "aws-saa-dump.md",
+    "aws-saa-udemy.md",
+    "databricks-dea.md",
+    "spacex.md"
   ]
 }

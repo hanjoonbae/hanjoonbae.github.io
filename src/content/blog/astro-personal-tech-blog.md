@@ -2,7 +2,6 @@
 title: Astro로 개인 기술 블로그 만들기
 description: Quartz에서 Astro로 옮기며 직접 만든 개인 기술 블로그 구조와 커스터마이징 기록
 pubDate: 2026-06-26
-category: builds
 tags:
   - astro
   - markdown

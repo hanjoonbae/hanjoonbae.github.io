@@ -2,7 +2,6 @@
 title: SpaceX
 description: SpaceX 핵심 사업, 최근 동향, 강점, 리스크 (2026년 5월 기준)
 pubDate: 2026-04-22
-category: study
 tags:
   - spacex
   - space
