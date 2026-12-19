@@ -2,7 +2,6 @@
 title: CORS 에러
 description: CORS가 무엇인지, 왜 필요한지, 자주 보는 원인과 해결 순서를 정리한 글
 pubDate: 2026-05-24
-category: study
 tags:
   - cors
   - web

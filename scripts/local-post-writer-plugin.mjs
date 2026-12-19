@@ -2,11 +2,11 @@ import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { postSchema } from '../src/lib/post-schema.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const contentDir = path.join(root, 'src/content/blog');
-const categories = new Set(['aws', 'databricks', 'study', 'builds', 'papers']);
 const postExtensions = ['.md', '.mdx'];
 
 function send(res, status, body) {
@@ -90,7 +90,6 @@ function frontmatter(data) {
     'title: ' + yamlString(data.title),
     'description: ' + yamlString(data.description),
     'pubDate: ' + normalizeDate(data.pubDate),
-    'category: ' + data.category,
   ];
   if (data.updatedDate) lines.push('updatedDate: ' + normalizeDate(data.updatedDate));
   if (tags.length > 0) {
@@ -170,14 +169,12 @@ async function readPost(slug) {
 }
 
 function normalizePost(slug, filePath, data, body = '') {
-  const category = categories.has(data.category) ? data.category : 'study';
   return {
     slug,
     title: String(data.title || slug),
     description: String(data.description || ''),
     pubDate: normalizeDate(data.pubDate),
     updatedDate: data.updatedDate ? normalizeDate(data.updatedDate) : '',
-    category,
     tags: normalizeTags(data.tags),
     draft: Boolean(data.draft),
     body,
@@ -208,15 +205,25 @@ function validatePost(data) {
   const title = String(data.title || '').trim();
   const description = String(data.description || '').trim();
   const body = String(data.body || '').replace(/\r\n/g, '\n').trim();
-  const category = String(data.category || '').trim();
   const slug = slugify(data.slug || title);
   const originalSlug = slugify(data.originalSlug || '');
   if (!title) throw new Error('Title is required.');
   if (!description) throw new Error('Description is required.');
-  if (!categories.has(category)) throw new Error('Choose a valid category.');
   if (!body) throw new Error('Body is required.');
   if (!slug) throw new Error('Slug could not be generated. Enter one manually.');
-  return { ...data, title, description, body, category, slug, originalSlug };
+  const checked = postSchema.safeParse({
+    title,
+    description,
+    pubDate: normalizeDate(data.pubDate),
+    updatedDate: data.updatedDate ? normalizeDate(data.updatedDate) : undefined,
+    tags: normalizeTags(data.tags),
+    draft: Boolean(data.draft),
+  });
+  if (!checked.success) {
+    const issues = checked.error.issues.map((issue) => issue.path.join('.') + ': ' + issue.message);
+    throw new Error('Invalid frontmatter. ' + issues.join(', '));
+  }
+  return { ...data, title, description, body, slug, originalSlug };
 }
 
 async function savePost(data) {

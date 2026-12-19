@@ -2,7 +2,6 @@
 title: Quartz와 GitHub Pages로 Obsidian 블로그 만들기
 description: Quartz를 사용해 Obsidian vault를 GitHub Pages 정적 블로그로 배포하는 과정 정리
 pubDate: 2026-05-24
-category: builds
 tags:
   - quartz
   - obsidian

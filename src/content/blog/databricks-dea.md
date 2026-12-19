@@ -2,7 +2,6 @@
 title: Databricks DEA 시험 준비 기록
 description: Databricks Certified Data Engineer Associate를 준비하며 Lakehouse, Delta Lake, Spark SQL, Jobs, 권한 관리까지 학습 범위를 정리
 pubDate: 2026-04-24
-category: study
 tags:
   - databricks
   - data-engineering

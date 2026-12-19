@@ -2,7 +2,6 @@
 title: AWS SAA Udemy 강의에서 남긴 운영 관점 메모
 description: AWS SAA 강의를 들으며 EC2 접속, User Data, 인스턴스 구매 옵션처럼 시험과 실무 양쪽에서 자주 나오는 지점을 정리
 pubDate: 2026-02-24
-category: study
 tags:
   - aws
   - certification

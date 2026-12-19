@@ -464,26 +464,14 @@ section + section {
 }
 
 .post-list,
-.category-list,
 .tag-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.post-list > li + li,
-.category-list > li + li {
+.post-list > li + li {
   margin-top: 8px;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.category-grid > li + li {
-  margin-top: 0;
 }
 
 .post-row-simple {
@@ -512,8 +500,7 @@ section + section {
   color: var(--color-foreground);
 }
 
-.post-row,
-.category-row {
+.post-row {
   display: grid;
   gap: 4px;
   margin-inline: -12px;
@@ -521,74 +508,6 @@ section + section {
   border: 1px dashed transparent;
   border-radius: 8px;
   text-decoration: none;
-}
-
-.category-grid .category-row {
-  position: relative;
-  margin-inline: 0;
-  height: 72px;
-  border: 1px dashed var(--color-border);
-  border-radius: 12px;
-  justify-items: center;
-  align-content: center;
-  z-index: 0;
-}
-
-.category-grid .category-row::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: 12px;
-  background: linear-gradient(
-    90deg,
-    #ff595e,
-    #ffca3a,
-    #8ac926,
-    #1982c4,
-    #6a4c93,
-    #ff595e
-  );
-  background-size: 200% 100%;
-  opacity: 0;
-  z-index: -1;
-  transition: opacity 0.25s;
-  animation: rainbow-shift 2.5s linear infinite paused;
-}
-
-.category-grid .category-row::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: 11px;
-  background: var(--color-canvas);
-  z-index: -1;
-  transition: background 0.3s;
-}
-
-.category-grid .category-row:hover {
-  border-color: transparent;
-}
-
-.category-grid .category-row:hover::before {
-  opacity: 1;
-  animation-play-state: running;
-}
-
-.category-grid .category-row:hover span:first-child {
-  background: linear-gradient(
-    90deg,
-    #ff595e,
-    #ffca3a,
-    #8ac926,
-    #1982c4,
-    #6a4c93,
-    #ff595e
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: rainbow-shift 2.5s linear infinite;
 }
 
 @keyframes rainbow-shift {
@@ -600,26 +519,19 @@ section + section {
   }
 }
 
-.post-row:hover,
-.category-row:hover {
+.post-row:hover {
   border-color: var(--color-border);
   background: var(--color-surface-hover);
 }
 
-.post-title,
-.category-row span:first-child {
+.post-title {
   color: var(--color-heading);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
 }
 
-.category-grid .category-row span:first-child {
-  letter-spacing: 0.2em;
-}
-
-.post-description,
-.category-row span:last-child {
+.post-description {
   color: var(--color-body);
   font-size: 14px;
   font-weight: 400;
